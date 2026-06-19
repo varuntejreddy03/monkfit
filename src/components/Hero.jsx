@@ -3,8 +3,6 @@ import { motion } from 'framer-motion';
 const WHATSAPP_URL =
   'https://wa.me/919505818494?text=Hi%20MonkFit%2C%20I%20want%20to%20know%20more%20about%20your%20coaching%20programmes.';
 
-const pills = ['💪 Body Transformation', '🔥 Fat Loss', '🥗 Nutrition Plans'];
-
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
@@ -26,15 +24,14 @@ export default function Hero() {
           {...fadeUp(0.1)}
           className="text-accent text-xs tracking-[0.15em] font-body uppercase mb-4"
         >
-          VIZAG&apos;S PREMIER FITNESS COACHING
+          PERSONALISED FITNESS COACHING — ANYWHERE
         </motion.p>
 
         <motion.h1
           {...fadeUp(0.2)}
           className="font-display text-4xl lg:text-7xl font-bold leading-[1.1]"
         >
-          <span className="text-primary">Turn Fat</span>
-          <br />
+          <span className="text-primary">Turn Fat </span>
           <span className="text-accent">Into Fit.</span>
         </motion.h1>
 
@@ -53,7 +50,7 @@ export default function Hero() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-accent text-bg font-semibold px-6 py-3 rounded-lg transition-all duration-200 hover:brightness-110"
+            className="bg-accent text-[#000] font-bold px-6 py-3 rounded-lg btn-glow"
           >
             WhatsApp Us Now
           </a>
@@ -63,20 +60,6 @@ export default function Hero() {
           >
             View Services
           </a>
-        </motion.div>
-
-        <motion.div
-          {...fadeUp(0.8)}
-          className="flex gap-3 mt-8 justify-center flex-wrap"
-        >
-          {pills.map((pill) => (
-            <span
-              key={pill}
-              className="bg-[#1A1A1A] text-muted text-sm px-4 py-2 rounded-lg"
-            >
-              {pill}
-            </span>
-          ))}
         </motion.div>
       </div>
     </section>

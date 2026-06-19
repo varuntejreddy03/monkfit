@@ -60,7 +60,7 @@ export default function Contact() {
             <div className="mt-8 space-y-4">
               <div className="flex items-center gap-3">
                 <Phone className="text-accent w-5 h-5" />
-                <span className="text-muted text-sm font-body">9505818494</span>
+                <span className="text-muted text-sm font-body">+91 9505818494</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="text-accent w-5 h-5" />
@@ -78,10 +78,10 @@ export default function Contact() {
 
             {/* Social Icons */}
             <div className="mt-6 flex gap-4">
-              <a href="#" className="group" aria-label="Facebook">
+              <a href="https://www.facebook.com/share/1dQK3iaiUK/" target="_blank" rel="noopener noreferrer" className="group" aria-label="Facebook">
                 <FacebookIcon className="w-5 h-5 text-muted group-hover:text-accent transition-colors duration-200" />
               </a>
-              <a href="#" className="group" aria-label="Instagram">
+              <a href="https://www.instagram.com/monkfit.in?igsh=Y29tMzJvaDdxNjYw" target="_blank" rel="noopener noreferrer" className="group" aria-label="Instagram">
                 <InstagramIcon className="w-5 h-5 text-muted group-hover:text-accent transition-colors duration-200" />
               </a>
             </div>

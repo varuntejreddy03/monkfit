@@ -22,31 +22,42 @@ function ScrollFadeUp({ children, delay = 0, className = '' }) {
   );
 }
 
+const features = [
+  '1000+ Transformations Guided',
+  'Evidence-Based Nutrition Protocols',
+  'Structured Training Systems',
+  'Personalised Transformation Planning',
+  'Health Marker & Blood Work Assessment',
+  'Online & Offline Coaching',
+  'Sustainable Results Without Guesswork',
+];
+
+const pillars = [
+  {
+    title: 'Science Over Guesswork',
+    desc: 'Evidence-based protocols and structured systems designed to produce measurable results.',
+  },
+  {
+    title: 'Personalised, Not Standardised',
+    desc: 'Your transformation plan is built around your body, lifestyle, health markers, and goals.',
+  },
+  {
+    title: 'Results That Last',
+    desc: 'We focus on sustainable fat loss, muscle gain, and long-term health — not temporary changes.',
+  },
+];
+
 export default function About() {
   const storyLeftRef = useRef(null);
   const storyRightRef = useRef(null);
-  
   const isLeftInView = useInView(storyLeftRef, { once: true, margin: '-100px' });
   const isRightInView = useInView(storyRightRef, { once: true, margin: '-100px' });
 
-  const values = [
-    { emoji: '🎯', title: 'Results First', desc: 'We measure success in kg lost, strength gained, and lives changed. Not Instagram likes.' },
-    { emoji: '🤝', title: 'Accountability', desc: "You're never figuring it out alone. Daily check-ins, weekly reviews, constant support." },
-    { emoji: '🇮🇳', title: 'Built for India', desc: 'Indian food, Indian schedules, Indian budgets. No imported templates — everything is customised.' },
-  ];
-
-  const stats = [
-    { num: '6 Days', label: 'Available Weekly' },
-    { num: 'WhatsApp', label: 'Direct Coach Access' },
-    { num: '100%', label: 'Custom Programmes' },
-  ];
-
   return (
-    <div className="bg-bg min-h-screen font-body text-primary">
-      {/* SECTION 1 — STORY (2 column) */}
+    <div className="bg-[#0D0D0D] min-h-screen font-body text-primary">
+      {/* SECTION 1 — THE COACH */}
       <section className="pt-12 pb-16 lg:pt-16 lg:pb-24">
         <div className="max-w-6xl mx-auto px-6">
-          {/* Breadcrumb */}
           <div className="flex gap-2 items-center text-sm text-muted mb-12 font-body">
             <Link to="/" className="hover:text-primary transition-colors">Home</Link>
             <span className="text-[#333]">&gt;</span>
@@ -54,25 +65,24 @@ export default function About() {
           </div>
 
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
-            {/* Left Column */}
-            <motion.div 
+            {/* Left Column — Image */}
+            <motion.div
               ref={storyLeftRef}
               initial={{ opacity: 0, x: -30 }}
               animate={isLeftInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
               className="w-full lg:w-2/5 relative"
             >
-              <img 
-                src="/images/coach.png" 
-                alt="MonkFit Coach" 
+              <img
+                src="/images/coach.png"
+                alt="MonkFit Coach"
                 className="w-full aspect-[5/6] object-cover rounded-lg"
               />
-              {/* Yellow corner accent */}
               <div className="absolute -top-2 -left-2 w-16 h-16 border-t-4 border-l-4 border-accent rounded-tl-lg pointer-events-none" />
             </motion.div>
 
-            {/* Right Column */}
-            <motion.div 
+            {/* Right Column — Copy */}
+            <motion.div
               ref={storyRightRef}
               initial={{ opacity: 0, x: 30 }}
               animate={isRightInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
@@ -83,48 +93,57 @@ export default function About() {
                 THE COACH
               </span>
               <h1 className="font-display text-3xl lg:text-[42px] text-primary font-bold leading-[1.1] tracking-tight-custom">
-                Built This Because I Lived It.
+                Evidence-Based Coaching. Proven Results.
               </h1>
-              
+
               <div className="mt-6 space-y-4 font-body text-base text-muted leading-[1.7]">
                 <p>
-                  I know what it feels like to stare at the mirror and not recognise yourself. To try every diet, every YouTube workout, every shortcut — and still feel stuck. That was me before I found a system that actually worked.
+                  At MonkFit, we believe successful body transformation is built on assessment, strategy, and execution — not guesswork.
                 </p>
                 <p>
-                  MonkFit was born from that struggle. Not in a boardroom, but in a gym in Vizag, with one client who trusted me enough to try something different. That one client became five, then fifty, then five hundred.
+                  We don't build programmes based on weight alone. We evaluate your body composition, lifestyle, health indicators, training capacity, and long-term objectives before designing your transformation roadmap.
                 </p>
                 <p>
-                  Today, MonkFit is for anyone who's tired of starting over. Whether you're in Vizag or anywhere in India, we build programmes around your life — not the other way around.
+                  Every programme begins with a comprehensive assessment. We analyse your physique, lifestyle, training background, recovery patterns, health markers, and available blood work to create a strategy tailored specifically to you.
+                </p>
+                <p>
+                  Our coaching combines evidence-based nutrition protocols, structured training systems, progress tracking, and continuous accountability to deliver measurable and sustainable results.
+                </p>
+                <p className="text-primary font-semibold">
+                  No fad diets. No shortcuts. No one-size-fits-all programmes.
+                </p>
+                <p>
+                  Whether your goal is fat loss, muscle gain, body recomposition, or overall health improvement, every recommendation is built around your individual requirements and supported by proven coaching principles.
+                </p>
+                <p>
+                  Having guided hundreds of successful transformations, MonkFit continues to focus on what matters most: helping clients achieve lasting results through personalised coaching, practical systems, and a science-backed approach.
+                </p>
+                <p className="text-primary italic">
+                  Because transformation is not about following trends. It's about following the right plan.
                 </p>
               </div>
-
-              {/* Bullet Points */}
-              <ul className="mt-8 space-y-3">
-                <li className="flex items-start gap-3">
-                  <span className="w-5 h-5 bg-accent rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="text-[#000] w-3 h-3" />
-                  </span>
-                  <span className="text-muted text-sm font-body">
-                    Customised for your body type and lifestyle
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-5 h-5 bg-accent rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="text-[#000] w-3 h-3" />
-                  </span>
-                  <span className="text-muted text-sm font-body">
-                    Online and offline options across India
-                  </span>
-                </li>
-              </ul>
             </motion.div>
+          </div>
+
+          {/* Feature Grid */}
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {features.map((feature, i) => (
+              <ScrollFadeUp key={feature} delay={i * 0.05}>
+                <div className="flex items-center gap-3 bg-surface border border-border rounded-lg px-5 py-4">
+                  <span className="w-6 h-6 bg-accent rounded-full flex items-center justify-center shrink-0">
+                    <Check className="text-[#000] w-3.5 h-3.5" />
+                  </span>
+                  <span className="text-sm text-primary font-body">{feature}</span>
+                </div>
+              </ScrollFadeUp>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 2 — VALUES */}
+      {/* SECTION 2 — WHAT WE STAND FOR */}
       <div className="section-divider" />
-      <section className="bg-bg-alt py-16 lg:py-24">
+      <section className="bg-[#141414] py-16 lg:py-24">
         <div className="max-w-5xl mx-auto px-6">
           <ScrollFadeUp>
             <h2 className="font-display text-3xl lg:text-4xl text-primary font-bold text-center tracking-tight-custom mb-12">
@@ -133,17 +152,14 @@ export default function About() {
           </ScrollFadeUp>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {values.map((val, index) => (
-              <ScrollFadeUp key={val.title} delay={index * 0.1}>
+            {pillars.map((pillar, index) => (
+              <ScrollFadeUp key={pillar.title} delay={index * 0.1}>
                 <div className="card-premium p-8 text-center h-full flex flex-col items-center">
-                  <span className="text-4xl mb-4" role="img" aria-label={val.title}>
-                    {val.emoji}
-                  </span>
-                  <h3 className="font-display text-xl text-primary font-semibold mt-2 tracking-tight-custom">
-                    {val.title}
+                  <h3 className="font-display text-xl text-accent font-semibold tracking-tight-custom">
+                    {pillar.title}
                   </h3>
                   <p className="font-body text-[15px] text-muted leading-relaxed mt-3">
-                    {val.desc}
+                    {pillar.desc}
                   </p>
                 </div>
               </ScrollFadeUp>
@@ -152,33 +168,9 @@ export default function About() {
         </div>
       </section>
 
-      {/* SECTION 3 — CREDENTIALS/NUMBERS */}
+      {/* CTA */}
       <div className="section-divider" />
-      <section className="bg-radial-glow py-20 lg:py-28">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 md:gap-0">
-            {stats.map((stat, index) => (
-              <div key={stat.label} className="flex-1 flex flex-col md:flex-row items-center">
-                <div className="flex-1 text-center px-4 lg:px-8">
-                  <div className="font-display text-4xl lg:text-6xl text-accent font-bold leading-none">
-                    {stat.num}
-                  </div>
-                  <div className="font-body text-[13px] text-muted uppercase tracking-[0.1em] mt-3">
-                    {stat.label}
-                  </div>
-                </div>
-                {index < stats.length - 1 && (
-                  <div className="hidden md:block w-px h-16 bg-border self-center" />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4 — MINI CTA */}
-      <div className="section-divider" />
-      <section className="bg-bg py-16 lg:py-24 text-center px-6">
+      <section className="bg-[#181818] py-16 lg:py-24 text-center px-6">
         <div className="max-w-3xl mx-auto">
           <ScrollFadeUp>
             <h2 className="font-display text-2xl lg:text-3xl text-primary font-bold tracking-tight-custom">
@@ -188,7 +180,7 @@ export default function About() {
               Start with a free consultation. No pressure, no hard sell.
             </p>
             <div className="mt-8">
-              <a 
+              <a
                 href={WA_LINK}
                 target="_blank"
                 rel="noopener noreferrer"

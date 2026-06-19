@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, Dumbbell } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -15,105 +16,154 @@ const WHATSAPP_URL =
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
-  const linkClass = ({ isActive }) =>
-    `font-body text-sm transition-colors duration-200 ${
-      isActive ? 'text-accent' : 'text-muted hover:text-primary'
-    }`;
+  useEffect(() => { setMobileOpen(false); }, [location]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileOpen]);
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 w-full z-50 bg-bg/90 backdrop-blur-md border-b border-border-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2 z-50 relative group" onClick={() => setMobileOpen(false)}>
-            <div className="bg-accent text-[#000] p-1 rounded group-hover:scale-105 transition-transform">
-              <Dumbbell size={20} strokeWidth={2.5} className="transform -rotate-45" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-xl sm:text-2xl leading-none tracking-tight text-[#F5F5F5] group-hover:text-white transition-colors">
-                MONK<span className="text-accent">FIT</span>
-              </span>
-            </div>
+      <motion.nav
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-500 ${
+          scrolled
+            ? 'bg-white/95 backdrop-blur-xl shadow-[0_2px_20px_rgba(0,0,0,0.08)] border-b border-gray-100'
+            : 'bg-white border-b border-gray-100'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 lg:h-[68px]">
+          {/* Logo */}
+          <Link to="/" className="z-50 relative">
+            <motion.img
+              src="/logo.png"
+              alt="MonkFit"
+              className="h-9 sm:h-10 lg:h-11 w-auto object-contain"
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: 'spring', stiffness: 300 }}
+            />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} className={linkClass} end={link.to === '/'}>
-                {link.label}
-              </NavLink>
-            ))}
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-accent text-bg font-semibold text-sm px-5 py-2 rounded-lg btn-glow"
-            >
-              Enquire Now
-            </a>
-          </div>
-
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden text-primary p-2"
-            aria-label="Toggle menu"
-          >
-            <Menu size={24} />
-          </button>
-        </div>
-      </nav>
-
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[9999] bg-[#0D0D0D] flex flex-col items-center pt-[100px] pb-10 overflow-y-auto w-full h-full">
-          {/* Header Row inside Overlay */}
-          <div className="absolute top-0 left-0 right-0 h-16 px-4 flex items-center justify-between border-b border-[#1F1F1F] bg-[#0D0D0D]">
-            <Link to="/" className="flex items-center gap-2" onClick={() => setMobileOpen(false)}>
-              <div className="bg-accent text-[#000] p-1 rounded">
-                <Dumbbell size={20} strokeWidth={2.5} className="transform -rotate-45" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display font-bold text-xl sm:text-2xl leading-none tracking-tight text-[#F5F5F5]">
-                  MONK<span className="text-accent">FIT</span>
-                </span>
-              </div>
-            </Link>
-            <button
-              onClick={() => setMobileOpen(false)}
-              className="text-[#F5F5F5] p-2"
-              aria-label="Close menu"
-            >
-              <X size={28} />
-            </button>
-          </div>
-
-          {/* Links list */}
-          <div className="flex flex-col items-center gap-8 w-full px-6 mt-8">
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 end={link.to === '/'}
-                onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `text-2xl font-display font-bold uppercase tracking-[0.1em] transition-colors duration-200 ${
-                    isActive ? 'text-[#F5C518]' : 'text-[#888888] hover:text-[#F5F5F5]'
+                  `relative px-4 py-2 rounded-full font-body text-sm font-medium transition-all duration-300 ${
+                    isActive
+                      ? 'text-[#F5C518] bg-[#F5C518]/10'
+                      : 'text-[#333] hover:text-[#000] hover:bg-gray-100'
                   }`
                 }
               >
                 {link.label}
               </NavLink>
             ))}
-            <a
+            <motion.a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="bg-[#F5C518] text-[#000] font-bold text-lg px-8 py-4 rounded-lg mt-8 text-center shadow-[0_4px_20px_rgba(245,197,24,0.3)] w-full max-w-[280px]"
+              className="ml-3 bg-[#F5C518] text-[#000] font-bold text-sm px-6 py-2.5 rounded-full"
+              whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(245,197,24,0.4)' }}
+              whileTap={{ scale: 0.95 }}
             >
               Enquire Now
-            </a>
+            </motion.a>
           </div>
+
+          {/* Mobile Toggle */}
+          <motion.button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden text-[#333] p-2 relative z-50"
+            aria-label="Toggle menu"
+            whileTap={{ scale: 0.9 }}
+          >
+            <AnimatePresence mode="wait">
+              {mobileOpen ? (
+                <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <X size={26} />
+                </motion.div>
+              ) : (
+                <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <Menu size={26} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
         </div>
-      )}
+      </motion.nav>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 bg-[#0D0D0D]/98 backdrop-blur-2xl flex flex-col items-center justify-center"
+          >
+            <div className="absolute top-20 left-10 w-40 h-40 bg-[#F5C518]/5 rounded-full blur-3xl" />
+            <div className="absolute bottom-20 right-10 w-60 h-60 bg-[#F5C518]/3 rounded-full blur-3xl" />
+
+            <nav className="flex flex-col items-center gap-6 relative z-10">
+              {navLinks.map((link, i) => (
+                <motion.div
+                  key={link.to}
+                  initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.4, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `text-3xl font-display font-bold uppercase tracking-[0.08em] transition-all duration-300 ${
+                        isActive
+                          ? 'text-[#F5C518] drop-shadow-[0_0_20px_rgba(245,197,24,0.4)]'
+                          : 'text-[#666] hover:text-white'
+                      }`
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                </motion.div>
+              ))}
+
+              <motion.a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-8 bg-[#F5C518] text-[#000] font-bold text-lg px-10 py-4 rounded-full shadow-[0_0_40px_rgba(245,197,24,0.3)]"
+              >
+                Enquire Now
+              </motion.a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
