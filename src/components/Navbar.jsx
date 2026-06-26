@@ -50,7 +50,7 @@ export default function Navbar() {
             <motion.img
               src="/logo.png"
               alt="MonkFit"
-              className="h-9 sm:h-10 lg:h-11 w-auto object-contain"
+              className="h-12 sm:h-14 lg:h-16 w-auto object-contain"
               whileHover={{ scale: 1.05 }}
               transition={{ type: 'spring', stiffness: 300 }}
             />

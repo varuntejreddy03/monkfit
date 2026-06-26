@@ -74,7 +74,7 @@ export default function About() {
               className="w-full lg:w-2/5 relative"
             >
               <img
-                src="/images/coach.png"
+                src="/Monkfitowner .png"
                 alt="MonkFit Coach"
                 className="w-full aspect-[5/6] object-cover rounded-lg"
               />

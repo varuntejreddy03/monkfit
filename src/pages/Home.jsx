@@ -138,8 +138,8 @@ function Hero() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 1.8 + i * 0.15, type: 'spring' }}
             >
-              <div className="font-display text-3xl lg:text-4xl text-[#F5C518] font-bold">{num}</div>
-              <div className="text-xs text-[#888] uppercase tracking-wider mt-1">{label}</div>
+              <div className="font-display text-4xl lg:text-5xl text-[#F5C518] font-bold">{num}</div>
+              <div className="text-sm text-[#888] uppercase tracking-wider mt-1">{label}</div>
             </motion.div>
           ))}
         </motion.div>
