@@ -294,16 +294,18 @@ function ServicesTeaser() {
 
 /* ─── TRANSFORMATION TEASER ─── */
 function TransformationTeaser() {
-  const pairs = [
-    { name: 'Client A — Lost 12kg in 90 days', tag: 'Fat Loss' },
-    { name: 'Client B — Complete body recomposition', tag: 'Body Transformation' },
+  const images = [
+    { src: '/beforeafter/1000000176.jpg.jpeg', tag: 'Fat Loss' },
+    { src: '/beforeafter/1000155266.jpg.jpeg', tag: 'Body Transformation' },
+    { src: '/beforeafter/1000163136.jpg.jpeg', tag: 'Fat Loss' },
+    { src: '/beforeafter/1000163134.jpg.jpeg', tag: 'Muscle Building' },
   ];
 
   return (
     <>
       <div className="section-divider" />
       <section className="bg-[#181818] py-16 lg:py-24">
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <ScrollFadeUp>
             <h2 className="font-display text-3xl lg:text-4xl text-white font-bold text-center tracking-tight-custom">
               Real Transformations. Not Filters.
@@ -313,33 +315,23 @@ function TransformationTeaser() {
             </p>
           </ScrollFadeUp>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
-            {pairs.map((pair, i) => (
-              <ScrollFadeUp key={pair.name} delay={i * 0.15}>
-                <motion.div
-                  className="card-premium p-4 group"
-                  whileHover={{ y: -4, borderColor: 'rgba(245,197,24,0.3)' }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="flex gap-2">
-                    <div className="relative w-1/2 overflow-hidden rounded-lg">
-                      <img src="/images/before.png" className="w-full object-cover aspect-[3/4] group-hover:scale-105 transition-transform duration-500" alt="Before" />
-                      <span className="absolute bottom-2 left-2 text-[11px] text-[#666] uppercase tracking-wider font-body bg-black/70 backdrop-blur-sm px-2 py-1 rounded">
-                        BEFORE
-                      </span>
-                    </div>
-                    <div className="relative w-1/2 overflow-hidden rounded-lg">
-                      <img src="/images/after.png" className="w-full object-cover aspect-[3/4] group-hover:scale-105 transition-transform duration-500" alt="After" />
-                      <span className="absolute bottom-2 left-2 text-[11px] text-[#F5C518] uppercase tracking-wider font-body bg-black/70 backdrop-blur-sm px-2 py-1 rounded">
-                        AFTER
-                      </span>
-                    </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+            {images.map((item, i) => (
+              <ScrollFadeUp key={i} delay={i * 0.1}>
+                <div className="card-premium p-2 group h-full">
+                  <div className="overflow-hidden rounded-lg">
+                    <img
+                      src={item.src}
+                      alt="Before & After"
+                      className="w-full h-[280px] lg:h-[320px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                    />
                   </div>
-                  <p className="text-sm text-[#888] mt-3 font-body">{pair.name}</p>
-                  <span className="text-[11px] text-[#F5C518] bg-[#F5C518]/10 px-2 py-0.5 rounded mt-1 inline-block font-body">
-                    {pair.tag}
-                  </span>
-                </motion.div>
+                  <div className="px-2 pb-2 pt-2">
+                    <span className="text-[11px] text-[#F5C518] bg-[#F5C518]/10 px-3 py-1 rounded-full font-body font-medium">
+                      {item.tag}
+                    </span>
+                  </div>
+                </div>
               </ScrollFadeUp>
             ))}
           </div>

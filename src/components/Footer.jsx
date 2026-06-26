@@ -69,9 +69,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16">
           {/* Brand Col */}
           <div className="md:col-span-4">
-            <Link to="/">
-              <img src="/logo.png" alt="MonkFit" className="h-11 w-auto object-contain" />
-            </Link>
+            <h3 className="font-display text-2xl text-white font-bold tracking-tight-custom">
+              MONK<span className="text-[#F5C518]">FIT</span>
+            </h3>
             <p className="font-body text-sm text-[#888] mt-4 leading-relaxed max-w-[280px]">
               Evidence-based fitness coaching that delivers lasting transformations. Online & Offline, worldwide.
             </p>
